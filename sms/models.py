@@ -1,7 +1,9 @@
 from django.db import models
 from .choices import SMSStatusChoices
+from django.contrib.auth.models import User
 
 class SMSMessage(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
     title = models.CharField(max_length=100, null=True, blank=True)
     message = models.TextField()
     phone = models.CharField(max_length=20)
@@ -10,3 +12,8 @@ class SMSMessage(models.Model):
 
     def __str__(self):
         return f"{self.message} - {self.phone} - {self.staus} - {self.created_at}"
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'SMSMessage'
+        verbose_name_plural = 'SMSMessages'
