@@ -3,15 +3,15 @@ from .choices import SMSStatusChoices
 from django.contrib.auth.models import User
 
 class SMSMessage(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.SET_NULL)
     title = models.CharField(max_length=100, null=True, blank=True)
     message = models.TextField()
     phone = models.CharField(max_length=20)
-    staus = models.CharField(max_length=20, choices=SMSStatusChoices.choices, default=SMSStatusChoices.PENDING)
+    status = models.CharField(max_length=20, choices=SMSStatusChoices.choices, default=SMSStatusChoices.PENDING)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.message} - {self.phone} - {self.staus} - {self.created_at}"
+        return f"{self.message} - {self.phone} - {self.status} - {self.created_at}"
 
     class Meta:
         ordering = ['-created_at']
