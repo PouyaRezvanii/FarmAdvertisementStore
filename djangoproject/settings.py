@@ -40,9 +40,13 @@ INSTALLED_APPS = [
     # internal apps
     'store.apps.StoreConfig',
     'location.apps.LocationConfig',
+    'advertisement.apps.AdvertisementConfig',
+    'sms.apps.SmsConfig',
+    'accounts.apps.AccountsConfig',
 
     # third party
-    'rest_framework'
+    'rest_framework',
+    'rest_framework.authtoken',
 
 ]
 

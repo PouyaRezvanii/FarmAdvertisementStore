@@ -38,6 +38,7 @@ class Advertisement(models.Model):
         max_length=20, choices=AdvertisementStatusChoices.choices, default=AdvertisementStatusChoices.PENDING)
     brand = models.ManyToManyField(Brand, related_name='advertisements',
                                    blank=True)
+    quantity = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     expired_at = models.DateTimeField(null=True, blank=True)

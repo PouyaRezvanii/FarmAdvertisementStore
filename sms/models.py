@@ -1,9 +1,9 @@
 from django.db import models
-from .choices import SMSStatusChoices
+from sms.choices import SMSStatusChoices
 from django.contrib.auth.models import User
 
 class SMSMessage(models.Model):
-    user = models.ForeignKey(User, on_delete=models.SET_NULL)
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     title = models.CharField(max_length=100, null=True, blank=True)
     message = models.TextField()
     phone = models.CharField(max_length=20)
