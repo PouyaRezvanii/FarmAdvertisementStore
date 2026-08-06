@@ -6,18 +6,18 @@ from location.serializers import CitySerializer
 from store.models import Store
 
 
-class ListStoreSerializer(serializers.ModelSerializer):
+class StoreListSerializer(serializers.ModelSerializer):
     city = CitySerializer(read_only=True)
-    city_id = serializers.PrimaryKeyRelatedField(
-        queryset=City.objects.all(), source='city', write_only=True
-    )
+    username = serializers.ReadOnlyField(source='user.username')
+
+
     class Meta:
         model = Store
-        fields = ['id', 'city', 'city_id', 'name', 'phone', 'status', 'created_at', 'updated_at']
-        read_only_fields = ['status', 'created_at', 'updated_at']
+        fields = ['id', 'username', 'city', 'name', 'phone', 'status', 'created_at']
+        read_only_fields = ['status', 'created_at']
 
 
-class CreateStoreSerializer(serializers.ModelSerializer):
+class StoreCreateSerializer(serializers.ModelSerializer):
     city = CitySerializer(read_only=True)
 
     city_id = serializers.PrimaryKeyRelatedField(
