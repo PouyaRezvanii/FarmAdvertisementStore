@@ -44,19 +44,18 @@ class StoreDeleteApiview(APIView):
     def delete(self, request, pk, *args, **kwargs):
         store = get_object_or_404(Store, pk=pk, user=request.user)
 
-        with transaction.atomic():
-            active_ads = store.advertisements.filter(status='ACCEPTED')
-            rejected_count = active_ads.count()
-            if rejected_count > 0:
-                active_ads.update(status='REJECTED')
+        if not store.is_active:
+            return Response(
+                {'message': 'فروشگاه از قبل غیرفعال است.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
-            store.is_active = False
-            store.save()
+        store.is_active = False
+        store.save()
 
         return Response(
             {
                 'message': 'فروشگاه با موفقیت حذف شد',
-                'rejected_advertisements': rejected_count
             },
             status=status.HTTP_204_NO_CONTENT
         )
