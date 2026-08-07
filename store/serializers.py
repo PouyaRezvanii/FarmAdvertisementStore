@@ -51,3 +51,13 @@ class StoreCreateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError('شماره تلفن اشتباه است')
 
         return phone
+
+
+class StoreDetailSerializer(serializers.ModelSerializer):
+    city = CitySerializer(read_only=True)
+    username = serializers.ReadOnlyField(source='user.username')
+
+    class Meta:
+        model = Store
+        fields = ['id', 'username', 'city', 'name', 'phone', 'status', 'created_at']
+
