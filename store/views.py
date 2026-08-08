@@ -26,6 +26,7 @@ class StoreCreateApiview(APIView):
             "data": serializer.data
         }, status=status.HTTP_201_CREATED)
 
+
 class StoreListApiview(ListAPIView):
     permission_classes = [IsAuthenticated]
     queryset = Store.objects.all().select_related('city', 'user')
@@ -33,10 +34,12 @@ class StoreListApiview(ListAPIView):
     filter_backends = [DjangoFilterBackend]
     filterset_class = StoreFilter
 
+
 class StoreDetailApiview(RetrieveAPIView):
     permission_classes = [IsAuthenticated]
     queryset = Store.objects.all().select_related('city', 'user')
     serializer_class = StoreDetailSerializer
+
 
 class StoreDeleteApiview(APIView):
     permission_classes = [IsAuthenticated]

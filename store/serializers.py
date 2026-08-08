@@ -10,7 +10,6 @@ class StoreListSerializer(serializers.ModelSerializer):
     city = CitySerializer(read_only=True)
     username = serializers.ReadOnlyField(source='user.username')
 
-
     class Meta:
         model = Store
         fields = ['id', 'username', 'city', 'name', 'phone', 'status', 'created_at']
@@ -21,10 +20,7 @@ class StoreCreateSerializer(serializers.ModelSerializer):
     city = CitySerializer(read_only=True)
 
     city_id = serializers.PrimaryKeyRelatedField(
-        queryset=City.objects.all(),
-        source='city',
-        write_only=True
-    )
+        queryset=City.objects.all(), source='city', write_only=True)
     username = serializers.ReadOnlyField(source='user.username')
 
 

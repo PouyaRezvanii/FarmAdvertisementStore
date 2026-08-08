@@ -14,7 +14,7 @@ class StoreAdmin(admin.ModelAdmin):
             'fields': ('name', 'city', 'phone', 'user', )
         }),
         ('وضعیت و زمان', {
-            'fields': ('status', 'is_active', 'created_at', 'updated_at', 'expired_at'),
+            'fields': ('status', 'can_use_brand', 'is_active', 'created_at', 'updated_at', 'expired_at'),
             'classes': ('collapse',),
         }),
     )
