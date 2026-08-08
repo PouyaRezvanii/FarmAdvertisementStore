@@ -1,8 +1,8 @@
 from django.urls import path
 
-from advertisement.views import AdvertisementListApiView, AdvertisementCreateApiView
+from advertisement.views import ListAdvertisementApiView, CreateAdvertisementApiView
 
 urlpatterns = [
-    path('advertisements/', AdvertisementListApiView.as_view(), name='advertisements'),
-    path('create/', AdvertisementCreateApiView.as_view(), name='createAdvertisement'),
+    path('advertisements/', ListAdvertisementApiView.as_view(), name='advertisements'),
+    path('create/', CreateAdvertisementApiView.as_view(), name='createAdvertisement'),
 ]

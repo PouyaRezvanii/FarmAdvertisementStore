@@ -7,15 +7,15 @@ from rest_framework.response import Response
 from advertisement.filters import AdvertisementFilter
 from advertisement.models import Advertisement
 from advertisement.paginaton import AdsListPagination
-from advertisement.serializers import AdvertisementListSerializer, AdvertisementCreateSerializer
+from advertisement.serializers import ListAdvertisementSerializer, CreateAdvertisementSerializer
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 
 
-class AdvertisementListApiView(generics.ListAPIView):
+class ListAdvertisementApiView(generics.ListAPIView):
     permission_classes = [IsAuthenticated]
     pagination_class = AdsListPagination
-    serializer_class = AdvertisementListSerializer
+    serializer_class = ListAdvertisementSerializer
     filter_backends = (DjangoFilterBackend, SearchFilter, OrderingFilter)
     filterset_class = AdvertisementFilter
     ordering_fields = '-created_at'
@@ -29,9 +29,9 @@ class AdvertisementListApiView(generics.ListAPIView):
         ).select_related('category', 'store').prefetch_related('brand')
 
 
-class AdvertisementCreateApiView(generics.CreateAPIView):
+class CreateAdvertisementApiView(generics.CreateAPIView):
     permission_classes = [IsAuthenticated]
-    serializer_class = AdvertisementCreateSerializer
+    serializer_class = CreateAdvertisementSerializer
 
     def perform_create(self, serializer):
         store = self.request.user.store

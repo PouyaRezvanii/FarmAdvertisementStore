@@ -6,7 +6,7 @@ from location.serializers import CitySerializer
 from store.models import Store
 
 
-class StoreListSerializer(serializers.ModelSerializer):
+class ListStoreSerializer(serializers.ModelSerializer):
     city = CitySerializer(read_only=True)
     username = serializers.ReadOnlyField(source='user.username')
 
@@ -16,13 +16,11 @@ class StoreListSerializer(serializers.ModelSerializer):
         read_only_fields = ['status', 'created_at']
 
 
-class StoreCreateSerializer(serializers.ModelSerializer):
+class CreateStoreSerializer(serializers.ModelSerializer):
     city = CitySerializer(read_only=True)
-
     city_id = serializers.PrimaryKeyRelatedField(
         queryset=City.objects.all(), source='city', write_only=True)
     username = serializers.ReadOnlyField(source='user.username')
-
 
     class Meta:
         model = Store
@@ -49,7 +47,7 @@ class StoreCreateSerializer(serializers.ModelSerializer):
         return phone
 
 
-class StoreDetailSerializer(serializers.ModelSerializer):
+class DetailStoreSerializer(serializers.ModelSerializer):
     city = CitySerializer(read_only=True)
     username = serializers.ReadOnlyField(source='user.username')
 

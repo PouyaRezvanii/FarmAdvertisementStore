@@ -6,7 +6,7 @@ from rest_framework.relations import PrimaryKeyRelatedField
 from advertisement.models import Advertisement, Brand, Category
 
 
-class AdvertisementListSerializer(serializers.ModelSerializer):
+class ListAdvertisementSerializer(serializers.ModelSerializer):
     brand = PrimaryKeyRelatedField(read_only=True, many=True)
     category = PrimaryKeyRelatedField(read_only=True)
     class Meta:
@@ -16,7 +16,7 @@ class AdvertisementListSerializer(serializers.ModelSerializer):
         read_only_fields = ['created_at', 'status']
 
 
-class AdvertisementCreateSerializer(serializers.ModelSerializer):
+class CreateAdvertisementSerializer(serializers.ModelSerializer):
     brand = serializers.PrimaryKeyRelatedField(
         many=True, queryset=Brand.objects.all(), required=False, allow_null=True)
     category = PrimaryKeyRelatedField(queryset=Category.objects.all())
