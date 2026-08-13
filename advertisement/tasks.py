@@ -10,10 +10,8 @@ def expire_old_advertisements():
     now = timezone.now()
 
     expired_ads = Advertisement.objects.filter(
-        created_at__lte=now,
-        expired_at__isnull=False,
-        expired_at__lt=now,
-        status__in=[AdvertisementStatusChoices.ACCEPTED]
+        created_at__lte=now, expired_at__isnull=False,
+        expired_at__lt=now, status__in=[AdvertisementStatusChoices.ACCEPTED]
     )
 
     count = expired_ads.update(status=AdvertisementStatusChoices.EXPIRED)
@@ -28,11 +26,8 @@ def send_advertisement_accepted_message(ad_id):
     message_text = f"Your advertisement with id='{advertisement.id}' is now accepted."
 
     SMSMessage.objects.create(
-        user=user,
-        title=advertisement.title,
-        message=message_text,
-        phone=phone,
-        status=SMSStatusChoices.SENT
+        user=user, title=advertisement.title, message=message_text,
+        phone=phone, status=SMSStatusChoices.SENT
     )
 
     return f"Message sent successfully for ad {advertisement.id} to {phone}"
