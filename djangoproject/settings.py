@@ -156,6 +156,6 @@ from celery.schedules import crontab
 CELERY_BEAT_SCHEDULE = {
     'expire-advertisements-every-hour': {
         'task': 'advertisement.tasks.expire_old_advertisements',
-        'schedule': crontab(minute='', hour='*'),
+        'schedule': crontab(minute='0', hour='*'),
     },
 }
