@@ -4,4 +4,4 @@ class AdvertisementStatusChoices(models.TextChoices):
     PENDING = 'PENDING'
     ACCEPTED = 'ACCEPTED'
     REJECTED = 'REJECTED'
-    Expired = 'EXPIRED'
+    EXPIRED = 'EXPIRED'
