@@ -43,3 +43,13 @@ class CreateAdvertisementSerializer(serializers.ModelSerializer):
         if value is None:
             return []
         return value
+
+class BuyAdvertisementSerializer(serializers.Serializer):
+    advertisement_id = serializers.IntegerField()
+    quantity = serializers.IntegerField(min_value=1)
+
+
+    def validate_quantity(self, value):
+        if value < 1:
+            raise serializers.ValidationError("quantity must be at least 1")
+        return value

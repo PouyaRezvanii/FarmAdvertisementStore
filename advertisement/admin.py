@@ -4,7 +4,7 @@ from advertisement.models import Advertisement, Category, Brand
 
 
 class AdvertisementAdmin(admin.ModelAdmin):
-    list_display = ('title', 'store', 'category', 'status', 'created_at')
+    list_display = ('id', 'title', 'store', 'category', 'status', 'created_at')
     list_filter = ('status', 'category')
     search_fields = ('title', 'store__name', 'category__name')
     ordering = ('-created_at', 'status')

@@ -1,13 +1,16 @@
+from django.db import transaction
 from django.shortcuts import render
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from advertisement.filters import AdvertisementFilter
 from advertisement.models import Advertisement
 from advertisement.paginaton import AdsListPagination
-from advertisement.serializers import ListAdvertisementSerializer, CreateAdvertisementSerializer
+from advertisement.serializers import ListAdvertisementSerializer, CreateAdvertisementSerializer, \
+    BuyAdvertisementSerializer
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 
@@ -44,3 +47,30 @@ class CreateAdvertisementApiView(generics.CreateAPIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
         return super().create(request, *args, **kwargs)
+
+
+class BuyAdvertisementApiView(APIView):
+    permission_classes = (IsAuthenticated,)
+    serializer_class = BuyAdvertisementSerializer
+
+    @transaction.atomic
+    def post(self, request, *args, **kwargs):
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        advertisement_id = serializer.validated_data['advertisement_id']
+        requested_quantity = serializer.validated_data['quantity']
+
+        advertisement = Advertisement.objects.select_for_update().filter(id=advertisement_id).first()
+        if not advertisement:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+
+        if advertisement.quantity < requested_quantity:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+        advertisement.quantity -= requested_quantity
+        advertisement.hold += requested_quantity
+        advertisement.price = advertisement.price * requested_quantity
+        advertisement.save()
+        return Response(status=status.HTTP_201_CREATED)
+
