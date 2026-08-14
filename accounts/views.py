@@ -22,7 +22,7 @@ class UserRegisterApiView(CreateAPIView):
         token, _ = Token.objects.get_or_create(user=user)
 
         return Response({
-            "message": "ثبت‌نام با موفقیت انجام شد",
+            "message": "You have been registered successfully",
             "token": token.key,
             "user": {
                 "username": user.username,

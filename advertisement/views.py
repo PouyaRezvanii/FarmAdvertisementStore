@@ -1,8 +1,6 @@
 from django.db import transaction
-from django.shortcuts import render
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
-from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -16,7 +14,7 @@ from rest_framework.filters import SearchFilter, OrderingFilter
 
 
 class ListAdvertisementApiView(generics.ListAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = (IsAuthenticated,)
     pagination_class = AdsListPagination
     serializer_class = ListAdvertisementSerializer
     filter_backends = (DjangoFilterBackend, SearchFilter, OrderingFilter)
@@ -33,7 +31,7 @@ class ListAdvertisementApiView(generics.ListAPIView):
 
 
 class CreateAdvertisementApiView(generics.CreateAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = (IsAuthenticated,)
     serializer_class = CreateAdvertisementSerializer
 
     def perform_create(self, serializer):
@@ -43,7 +41,7 @@ class CreateAdvertisementApiView(generics.CreateAPIView):
     def create(self, request, *args, **kwargs):
         if not hasattr(request.user, 'store'):
             return Response(
-                {'error': 'این کاربر فروشگاهی ندارد.'},
+                {'error': 'this user has no store'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         return super().create(request, *args, **kwargs)

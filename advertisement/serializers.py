@@ -35,7 +35,7 @@ class CreateAdvertisementSerializer(serializers.ModelSerializer):
             if not store.can_use_brand:
                 if data.get('brand') and len(data['brand']) > 0:
                     raise serializers.ValidationError(
-                        {'brand': 'شما مجوز فروش برند ندارید.'}
+                        {'brand': 'You can not use a brand when creating an advertisement'}
                     )
         return data
 

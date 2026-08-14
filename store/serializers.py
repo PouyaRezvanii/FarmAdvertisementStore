@@ -32,17 +32,17 @@ class CreateStoreSerializer(serializers.ModelSerializer):
 
         if Store.objects.filter(user=user).exists():
             raise serializers.ValidationError(
-                {'user': "شما از قبل فروشگاه دارید"}
+                {'user': "You have already created a store with this username"}
             )
         return data
 
     def validate_phone(self, phone):
         if len(phone) != 11:
-            raise serializers.ValidationError('شماره همراه باید ۱۱ رقم باشد.')
+            raise serializers.ValidationError('phone number must be 11 digits')
         if not phone.isdigit():
-            raise serializers.ValidationError('باید از اعداد استفاده کنید.')
+            raise serializers.ValidationError('You have to enter digits')
         if not phone.startswith('09'):
-            raise serializers.ValidationError('شماره تلفن اشتباه است')
+            raise serializers.ValidationError('phone number must start with 09')
 
         return phone
 

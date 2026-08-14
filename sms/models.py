@@ -9,7 +9,8 @@ class SMSMessage(models.Model):
     message = models.TextField()
     phone = models.CharField(max_length=20)
     status = models.CharField(
-        max_length=20, choices=SMSStatusChoices.choices, default=SMSStatusChoices.PENDING)
+        max_length=20, choices=SMSStatusChoices.choices, default=SMSStatusChoices.PENDING
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

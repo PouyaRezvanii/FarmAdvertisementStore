@@ -10,7 +10,8 @@ class Store(models.Model):
     name = models.CharField(max_length=200)
     phone = models.CharField(max_length=20)
     status = models.CharField(
-        max_length=20, choices=StoreStatusChoices.choices, default=StoreStatusChoices.PENDING)
+        max_length=20, choices=StoreStatusChoices.choices, default=StoreStatusChoices.PENDING
+    )
     is_active = models.BooleanField(default=True)
     can_use_brand = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
