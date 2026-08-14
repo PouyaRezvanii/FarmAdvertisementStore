@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+import advertisement
 from advertisement.filters import AdvertisementFilter
 from advertisement.models import Advertisement
 from advertisement.paginaton import AdsListPagination
@@ -68,7 +69,14 @@ class BuyAdvertisementApiView(APIView):
 
         advertisement.quantity -= requested_quantity
         advertisement.hold += requested_quantity
-        advertisement.price = advertisement.price * requested_quantity
+        total_price = advertisement.price * requested_quantity
         advertisement.save()
-        return Response(status=status.HTTP_201_CREATED)
+        return Response(
+            {
+                "message": f"{requested_quantity} numbers of ad {advertisement_id} are reserved",
+                "unit_price": advertisement.price,
+                "total_price": total_price,
+            },
+            status=status.HTTP_201_CREATED
+        )
 
